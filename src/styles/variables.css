@@ -1,0 +1,46 @@
+:root {
+  --bg-primary: #0B0B0F;
+  --bg-secondary: #121218;
+  --bg-elevated: #171720;
+  --card-bg: #14141B;
+  --card-hover: #1A1A24;
+
+  --text-primary: #F2EFE9;
+  --text-secondary: #A7A3B3;
+  --text-muted: #6C6879;
+
+  --accent: #FF6A3D;
+  --accent-soft: rgba(255, 106, 61, 0.14);
+  --accent-hover: #FF7E57;
+
+  --border: #23232E;
+  --border-strong: #2E2E3A;
+
+  --font-display: 'Syne', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --nav-width: clamp(230px, 17vw, 300px);
+  --content-max: 1280px;
+
+  --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}

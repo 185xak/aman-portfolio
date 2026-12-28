@@ -1,0 +1,88 @@
+.works-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.works-toolbar__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  max-width: 640px;
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease;
+}
+.works-toolbar__search:focus-within { border-color: var(--accent); }
+.works-toolbar__search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.98rem;
+  outline: none;
+  padding: 0;
+  font-family: var(--font-body);
+}
+.works-toolbar__search input::placeholder { color: var(--text-muted); }
+.works-toolbar__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.works-toolbar__clear:hover { background: var(--border-strong); color: var(--text-primary); }
+.works-toolbar__filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.works-toolbar__filters::-webkit-scrollbar { height: 6px; }
+.works-toolbar__filters::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+.works-filter {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.works-filter:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.works-filter--active {
+  color: #0B0B0F;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.works-filter__count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.works-filter--active .works-filter__count { background: rgba(0, 0, 0, 0.16); }

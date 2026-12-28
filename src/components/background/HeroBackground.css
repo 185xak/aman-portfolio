@@ -1,0 +1,17 @@
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-bg__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 65% 45%,
+    transparent 0%,
+    rgba(11, 11, 15, 0.35) 55%,
+    rgba(11, 11, 15, 0.7) 100%
+  );
+}

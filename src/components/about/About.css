@@ -1,0 +1,24 @@
+.about-section { scroll-margin-top: 24px; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-7); align-items: start; }
+.about-lead { font-size: 1.15rem; color: var(--text-primary); line-height: 1.65; }
+.about-text { color: var(--text-secondary); margin-top: var(--space-4); }
+.about-block { margin-top: var(--space-6); }
+.about-block h3 { font-size: 1.1rem; margin-bottom: var(--space-3); color: var(--text-primary); }
+.about-list { display: flex; flex-direction: column; gap: 10px; color: var(--text-secondary); }
+.about-list li { position: relative; padding-left: 18px; }
+.about-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.about-side { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); }
+.skills-grid { display: flex; flex-direction: column; gap: var(--space-5); margin-top: var(--space-4); }
+.skills-group__title { font-size: 0.95rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-mono); margin-bottom: 10px; }
+.skills-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tag { padding: 6px 12px; border-radius: var(--radius-pill); background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.86rem; color: var(--text-secondary); }
+.profile-links { display: flex; flex-direction: column; gap: 10px; margin-top: var(--space-5); }
+.profile-link {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--border);
+  background: var(--bg-elevated); transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.profile-link:hover { border-color: var(--accent); transform: translateX(3px); }
+.profile-link__label { font-weight: 600; }
+.profile-link__handle { color: var(--text-muted); font-size: 0.86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1023px) { .about-grid { grid-template-columns: 1fr; } }

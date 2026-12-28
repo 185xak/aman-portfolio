@@ -1,0 +1,86 @@
+.marquee {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  overflow: hidden;
+  scroll-margin-top: 24px;
+}
+
+/* Break out of MainLayout's symmetric nav-width gutters on desktop */
+@media (min-width: 1024px) {
+  .marquee {
+    margin-left: calc(var(--nav-width) * -1);
+    margin-right: calc(var(--nav-width) * -1);
+  }
+}
+
+.marquee__bleed {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee__loop {
+  width: 100%;
+  height: clamp(90px, 11.7vw, 230px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Mobile/tablet: soft fade at outer ends (OptionWheel is hidden there) */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    #000 32px,
+    #000 calc(100% - 32px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    #000 32px,
+    #000 calc(100% - 32px),
+    transparent 100%
+  );
+}
+
+/* Desktop: fully transparent across the OptionWheel gutter, fade in after it,
+   and fade out symmetrically on the right */
+@media (min-width: 1024px) {
+  .marquee__loop {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0px,
+      transparent calc(var(--nav-width) - 30px),
+      rgba(0, 0, 0, 0.5) calc(var(--nav-width) + 30px),
+      #000 calc(var(--nav-width) + 110px),
+      #000 calc(100% - var(--nav-width) - 110px),
+      rgba(0, 0, 0, 0.5) calc(100% - var(--nav-width) - 30px),
+      transparent calc(100% - var(--nav-width) + 30px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0px,
+      transparent calc(var(--nav-width) - 30px),
+      rgba(0, 0, 0, 0.5) calc(var(--nav-width) + 30px),
+      #000 calc(var(--nav-width) + 110px),
+      #000 calc(100% - var(--nav-width) - 110px),
+      rgba(0, 0, 0, 0.5) calc(100% - var(--nav-width) - 30px),
+      transparent calc(100% - var(--nav-width) + 30px),
+      transparent 100%
+    );
+  }
+}
+
+.marquee__loop .text-loop {
+  width: 100%;
+}
+
+.marquee__loop .text-loop-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
