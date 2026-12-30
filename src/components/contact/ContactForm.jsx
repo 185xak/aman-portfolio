@@ -74,20 +74,17 @@ export default function ContactForm() {
       <div className="container">
         <SectionHeading
           eyebrow="Contact"
-          title="Start a project or say hello"
-          subtitle="Have a design brief, a collaboration idea or a question? Send a message and I'll get back to you."
+          title="Get in Touch"
+          subtitle="Have something in mind? Let's make it happen."
         />
         <div className="contact-grid">
           <div className="contact-copy">
-            <h3>Let's make something visual.</h3>
+            <h3>Let's make something meaningful.</h3>
             <p>
-              I'm open to graphic design projects, brand identity work, social media creatives,
-              posters, UI/UX design and creative collaborations.
+              Whether it's a design project, a creative collaboration, an interesting idea or simply a conversation, I'm always open to connecting.
             </p>
             <div className="contact-direct">
               <a className="cursor-target" data-cursor-label="Email" href={`mailto:${profile.email}`}>{profile.email}</a>
-              <a className="cursor-target" data-cursor-label="Instagram" href="https://www.instagram.com/artxak" target="_blank" rel="noreferrer">Instagram — @artxak</a>
-              <a className="cursor-target" data-cursor-label="LinkedIn" href="https://www.linkedin.com/in/aman-kushwaha185" target="_blank" rel="noreferrer">LinkedIn — aman-kushwaha185</a>
             </div>
           </div>
           <form className="contact-form" onSubmit={onSubmit} noValidate>

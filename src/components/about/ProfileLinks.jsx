@@ -5,14 +5,19 @@ export default function ProfileLinks() {
     <div className="profile-links">
       {socialLinks.map(link => (
         <a
-          key={link.label}
+          key={link.href}
           href={link.href}
-          target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+          target="_blank"
           rel="noreferrer"
           className="profile-link cursor-target"
           data-cursor-label={link.label}
         >
-          <span className="profile-link__label">{link.label}</span>
+          <span className="profile-link__body">
+            <span className="profile-link__label">{link.title || link.label}</span>
+            {link.description ? (
+              <span className="profile-link__desc">{link.description}</span>
+            ) : null}
+          </span>
           <span className="profile-link__handle">{link.handle}</span>
         </a>
       ))}

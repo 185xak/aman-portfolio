@@ -6,6 +6,7 @@
 .about-block h3 { font-size: 1.1rem; margin-bottom: var(--space-3); color: var(--text-primary); }
 .about-list { display: flex; flex-direction: column; gap: 10px; color: var(--text-secondary); }
 .about-list li { position: relative; padding-left: 18px; }
+.about-list strong { color: var(--text-primary); font-weight: 600; }
 .about-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .about-side { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); }
 .skills-grid { display: flex; flex-direction: column; gap: var(--space-5); margin-top: var(--space-4); }
@@ -22,3 +23,6 @@
 .profile-link__label { font-weight: 600; }
 .profile-link__handle { color: var(--text-muted); font-size: 0.86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 1023px) { .about-grid { grid-template-columns: 1fr; } }
+.profile-link__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.profile-link__desc { color: var(--text-muted); font-size: 0.8rem; line-height: 1.35; }
+.profile-link__handle { flex-shrink: 0; }

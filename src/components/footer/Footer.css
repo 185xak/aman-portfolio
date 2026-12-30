@@ -1,24 +1,141 @@
 .footer {
-  border-top: 1px solid var(--border);
-  background: var(--bg-secondary);
-  padding: var(--space-6) 0;
+  position: relative;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
 }
+
+/* Full-bleed edge-to-edge on desktop; width stays auto so negative
+   margins expand the box to the full viewport width. */
 @media (min-width: 1024px) {
   .footer {
     margin-left: calc(var(--nav-width) * -1);
     margin-right: calc(var(--nav-width) * -1);
+  }
+}
+
+/* Just the vector. No background — transparent parts show the site
+   dot-grid behind, and the yellow bottom is part of the SVG itself. */
+.footer__flames {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Text row sits directly on top of the SVG's yellow bottom area.
+   No background here — the vector's yellow shows through. */
+.footer__content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  color: #140D04;
+  line-height: 1.4;
+  padding: clamp(14px, 2.6vw, 44px) 0;
+}
+
+@media (min-width: 1024px) {
+  .footer__content {
     padding-left: var(--nav-width);
     padding-right: var(--nav-width);
   }
 }
-.footer__inner { display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
-.footer__brand { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
-.footer__copy { color: var(--text-muted); font-size: 0.86rem; margin-top: 4px; }
-.footer__links { display: flex; gap: var(--space-4); flex-wrap: wrap; font-size: 0.9rem; color: var(--text-secondary); }
-.footer__links a:hover { color: var(--accent); }
-.footer__top {
-  display: inline-flex; align-items: center; gap: 6px; color: var(--text-primary);
-  border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
-  padding: 8px 14px; font-size: 0.86rem; transition: border-color 0.2s ease;
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
 }
-.footer__top:hover { border-color: var(--accent); }
+
+.footer__brand-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Simple, unstretched name */
+.footer__brand {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  color: #140D04;
+  line-height: 1.2;
+}
+
+.footer__copy {
+  color: rgba(20, 13, 4, 0.78);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.footer__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+
+.footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #140D04;
+  font-weight: 500;
+  line-height: 1;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer__social:hover {
+  color: #D41912;
+  transform: translateY(-1px);
+}
+
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #140D04;
+  border: 1px solid rgba(20, 13, 4, 0.4);
+  border-radius: var(--radius-pill);
+  padding: 7px 13px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1;
+  background: transparent;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.footer__top:hover {
+  border-color: #D41912;
+  color: #D41912;
+  background: rgba(212, 25, 18, 0.06);
+}
+
+@media (max-width: 760px) {
+  .footer__content {
+    padding-bottom: 10px;
+  }
+  .footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .footer__links {
+    gap: 14px;
+  }
+  .footer__brand {
+    font-size: 0.98rem;
+  }
+  .footer__copy {
+    font-size: 0.76rem;
+  }
+}

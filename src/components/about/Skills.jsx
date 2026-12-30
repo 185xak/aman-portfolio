@@ -1,7 +1,20 @@
 const GROUPS = [
-  { title: 'Design', items: ['Graphic Design', 'UI/UX Design', 'Product Design', 'Branding', 'Wireframing', 'Prototyping', 'Visual Communication'] },
-  { title: 'Design Tools', items: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator'] },
-  { title: 'Development', items: ['React.js', 'React Native', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Node.js', 'Express.js', 'PostgreSQL', 'MongoDB', 'Git', 'GitHub'] }
+  {
+    title: 'Design',
+    items: ['Graphic Design', 'UI/UX Design', 'Product Design', 'Branding', 'Visual Communication', 'Wireframing', 'Prototyping']
+  },
+  {
+    title: 'Design Tools',
+    items: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator']
+  },
+  {
+    title: 'Development',
+    items: ['React.js', 'React Native', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Node.js', 'Express.js']
+  },
+  {
+    title: 'Databases & Tools',
+    items: ['PostgreSQL', 'MongoDB', 'Git', 'GitHub']
+  }
 ];
 
 export default function Skills() {

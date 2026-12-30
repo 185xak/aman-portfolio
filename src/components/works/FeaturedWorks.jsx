@@ -145,9 +145,9 @@ export default function FeaturedWorks() {
       <div className="fw-sticky">
         <div className="container">
           <SectionHeading
-            eyebrow="Selected Works"
-            title="Featured projects"
-            subtitle="A curated selection of graphic design, branding and product work. The full collection lives in the gallery."
+          eyebrow="Selected Works"
+          title="A glimpse into what I create"
+          subtitle="A collection of visual identities, graphic design, digital experiences and creative explorations."
             action={
               <div className="fw-controls">
                 <button

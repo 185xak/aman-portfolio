@@ -21,8 +21,8 @@ export default function CreativeCategories() {
       <div className="container">
         <SectionHeading
           eyebrow="Creative Categories"
-          title="Explore by discipline"
-          subtitle="Logos, posters, social media, branding, UI/UX, artwork and experiments — pick a direction and browse the gallery."
+          title="Different ways I like to create"
+          subtitle="From building brand identities to exploring digital interfaces and experimenting with visual ideas, here's a look at the different creative directions I work in."
         />
         <div className="cat-grid">
           {categories.map((cat, i) => {
