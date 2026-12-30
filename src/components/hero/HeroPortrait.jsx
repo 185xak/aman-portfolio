@@ -3,18 +3,27 @@ import HoloCard from '../reactbits/HoloCard.jsx';
 import { theme } from '../../data/theme.js';
 
 const PRIMARY = '/aman-portrait.jpg';
-const FALLBACK = '/placeholders/portrait-fallback.svg';
 
 export default function HeroPortrait() {
-  const [src, setSrc] = useState(null); // null = loading skeleton
+  const [status, setStatus] = useState('loading'); // 'loading' | 'loaded' | 'error'
+  const [ratio, setRatio] = useState(1);
   const [idle, setIdle] = useState(true);
 
   useEffect(() => {
     let alive = true;
     const img = new Image();
     img.decoding = 'async';
-    img.onload = () => { if (alive) setSrc(PRIMARY); };
-    img.onerror = () => { if (alive) setSrc(FALLBACK); };
+    img.onload = () => {
+      if (!alive) return;
+      const r = img.naturalWidth && img.naturalHeight
+        ? img.naturalWidth / img.naturalHeight
+        : 1;
+      setRatio(r);
+      setStatus('loaded');
+    };
+    img.onerror = () => {
+      if (alive) setStatus('error');
+    };
     img.src = PRIMARY;
 
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -25,9 +34,9 @@ export default function HeroPortrait() {
 
   return (
     <div className="hero__portrait">
-      {src ? (
+      {status === 'loaded' ? (
         <HoloCard
-          image={src}
+          image={PRIMARY}
           alt="Portrait of Aman Kushwaha"
           preset="cosmos"
           intensity={0}
@@ -42,7 +51,10 @@ export default function HeroPortrait() {
           hoverScale={1.03}
           idle={idle}
           shadow={true}
+          style={{ '--hc-ratio': ratio }}
         />
+      ) : status === 'error' ? (
+        <div className="hero__portrait-error" aria-hidden="true" />
       ) : (
         <div className="hero__portrait-skeleton" aria-hidden="true" />
       )}

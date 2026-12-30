@@ -103,12 +103,19 @@
 }
 .hero__portrait-skeleton {
   width: min(100%, 420px);
-  aspect-ratio: 63 / 88;
+  aspect-ratio: 1 / 1;
   border-radius: 18px;
   border: 1px solid var(--border);
   background: linear-gradient(110deg, var(--card-bg) 30%, var(--bg-elevated) 45%, var(--card-bg) 60%);
   background-size: 200% 100%;
   animation: hero-skeleton 1.4s ease-in-out infinite;
+}
+.hero__portrait-error {
+  width: min(100%, 420px);
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 106, 61, 0.18), var(--card-bg) 65%);
 }
 @keyframes hero-skeleton {
   from { background-position: 100% 0; }
