@@ -69,8 +69,19 @@
 }
 .pf__checkbox:hover { border-color: var(--border-strong); }
 .pf__checkbox input { margin-top: 2px; accent-color: var(--accent); }
-.pf__checkbox-title { font-weight: 500; font-size: 0.94rem; }
-.pf__checkbox-sub { color: var(--text-muted); font-size: 0.82rem; margin-top: 2px; }
+.pf__checkbox-title {
+  display: block;
+  font-weight: 500;
+  font-size: 0.94rem;
+  line-height: 1.3;
+}
+.pf__checkbox-sub {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-top: 3px;
+  line-height: 1.35;
+}
 .pf__status-group { display: flex; gap: 10px; }
 .pf__status-option {
   flex: 1;

@@ -46,12 +46,17 @@
 }
 .admin-login__submit {
   width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   padding: 14px 24px;
   border-radius: var(--radius-pill);
   background: var(--accent);
   color: #0B0B0F;
   font-weight: 600;
   font-size: 0.98rem;
+  line-height: 1;
   transition: background 0.2s ease, transform 0.2s ease;
 }
 .admin-login__submit:hover { background: var(--accent-hover); transform: translateY(-1px); }

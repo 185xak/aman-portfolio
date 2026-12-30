@@ -1,26 +1,29 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, LogIn } from 'lucide-react';
-import { login, DEMO_CREDENTIALS } from '../../services/adminAuth.js';
+import { login } from '../../services/adminAuth.js';
+import { isSupabaseConfigured } from '../../services/supabase.js';
 import './AdminLogin.css';
 
 export default function AdminLogin({ onSuccess }) {
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const onSubmit = e => {
+  const onSubmit = async e => {
     e.preventDefault();
     if (busy) return;
     setBusy(true);
     setError('');
-    const res = login(username.trim(), password);
-    setBusy(false);
-    if (res.ok) {
-      onSuccess();
-    } else {
-      setError(res.error || 'Could not sign in.');
+    try {
+      const res = await login(email.trim(), password);
+      if (res.ok) onSuccess();
+      else setError(res.error || 'Could not sign in.');
+    } catch (err) {
+      setError(err.message || 'Could not sign in.');
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -31,18 +34,22 @@ export default function AdminLogin({ onSuccess }) {
           <p className="eyebrow">Admin</p>
           <h1 className="admin-login__title">Sign in</h1>
           <p className="admin-login__sub">
-            Local demo mode. This login is not production-secure — it exists so you can
-            manage projects in your browser until Supabase is configured.
+            Sign in with your Supabase admin account.
           </p>
+          {!isSupabaseConfigured ? (
+            <div className="admin-login__error">
+              Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
+            </div>
+          ) : null}
           {error ? <div className="admin-login__error">{error}</div> : null}
           <div className="admin-login__field">
-            <label htmlFor="admin-username">Username</label>
+            <label htmlFor="admin-email">Email</label>
             <input
-              id="admin-username"
-              type="text"
-              value={username}
-              onChange={e => setUsername(e.target.value)}
-              autoComplete="username"
+              id="admin-email"
+              type="email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              autoComplete="email"
               autoFocus
             />
           </div>
@@ -56,14 +63,14 @@ export default function AdminLogin({ onSuccess }) {
               autoComplete="current-password"
             />
           </div>
-          <button className="admin-login__submit" type="submit" disabled={busy}>
-            {busy ? 'Signing in…' : 'Sign in'} <LogIn size={16} style={{ marginLeft: 6, verticalAlign: '-2px' }} />
+          <button
+            className="admin-login__submit"
+            type="submit"
+            disabled={busy || !isSupabaseConfigured}
+          >
+            {busy ? 'Signing in…' : 'Sign in'}
+            <LogIn size={16} style={{ marginLeft: 6, verticalAlign: '-2px' }} />
           </button>
-          <div className="admin-login__hint">
-            <strong>Demo credentials</strong><br />
-            Username: <code>{DEMO_CREDENTIALS.username}</code><br />
-            Password: <code>{DEMO_CREDENTIALS.password}</code>
-          </div>
           <Link to="/" className="admin-login__back">
             <ArrowLeft size={14} /> Back to site
           </Link>

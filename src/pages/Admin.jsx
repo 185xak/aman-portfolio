@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { isAuthenticated, logout } from '../services/adminAuth.js';
+import { logout } from '../services/adminAuth.js';
+import { supabase, isSupabaseConfigured } from '../services/supabase.js';
 import {
   getAllProjects,
   createProject,
   updateProject,
   deleteProject,
-  subscribeProjects,
-  isLocalDemoMode,
-  resetDemoData
+  subscribeProjects
 } from '../services/projectService.js';
 import AdminLogin from '../components/admin/AdminLogin.jsx';
 import AdminHeader from '../components/admin/AdminHeader.jsx';
@@ -17,17 +16,59 @@ import DeleteConfirm from '../components/admin/DeleteConfirm.jsx';
 import './Admin.css';
 
 export default function Admin() {
-  const [authed, setAuthed] = useState(isAuthenticated());
+  const [authed, setAuthed] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) {
+      setAuthReady(true);
+      return undefined;
+    }
+
+    let alive = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!alive) return;
+      setAuthed(Boolean(data.session));
+      setAuthReady(true);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setAuthed(Boolean(session));
+      setAuthReady(true);
+    });
+
+    return () => {
+      alive = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  if (!authReady) {
+    return (
+      <div className="admin-login-wrap">
+        <div className="admin-page" style={{ maxWidth: 420 }}>
+          <p className="apl-loading">Checking session…</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!authed) {
     return <AdminLogin onSuccess={() => setAuthed(true)} />;
   }
 
-  return <AdminDashboard onLogout={() => { logout(); setAuthed(false); }} />;
+  return (
+    <AdminDashboard
+      onLogout={async () => {
+        await logout();
+        setAuthed(false);
+      }}
+    />
+  );
 }
 
 function AdminDashboard({ onLogout }) {
-  const [view, setView] = useState('list'); // 'list' | 'form'
+  const [view, setView] = useState('list');
   const [editingProject, setEditingProject] = useState(null);
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -35,8 +76,6 @@ function AdminDashboard({ onLogout }) {
   const [toast, setToast] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
-
-  const localMode = isLocalDemoMode();
 
   const showToast = useCallback((message, type = 'success') => {
     setToast({ message, type });
@@ -96,22 +135,10 @@ function AdminDashboard({ onLogout }) {
     }
   };
 
-  const handleResetDemo = async () => {
-    if (!window.confirm('Reset demo data? This replaces all current projects with the 12 sample projects.')) return;
-    try {
-      await resetDemoData();
-      showToast('Demo data reset.');
-    } catch (err) {
-      showToast(err.message || 'Could not reset.', 'error');
-    }
-  };
-
   return (
     <div className="admin-page">
       <AdminHeader
-        isLocalDemo={localMode}
         onAddNew={openAddForm}
-        onResetDemo={handleResetDemo}
         onLogout={onLogout}
         showAddButton={view === 'list'}
       />
