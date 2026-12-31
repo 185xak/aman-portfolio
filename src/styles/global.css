@@ -204,17 +204,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 }
 
-@media (max-width: 767px) {
-  /* Hide circular hamburger + drawer on phones only (tablet keeps it) */
+@media (max-width: 1023px) {
   .mobile-nav-toggle { display: none !important; }
   .mobile-nav-overlay { display: none !important; }
-
-  /* Show fixed horizontal top navbar */
   .mobile-top-nav { display: flex; }
-
-  /* Prevent fixed top navbar from overlapping hero portrait and page headings */
   .app-main { padding-top: 52px; }
-
-  /* No horizontal page overflow from magnified marquee/vectors */
   html, body { overflow-x: hidden; }
+  .section { padding: var(--space-8) 0; }
+}
+
+@media (max-width: 767px) {
+  .section { padding: var(--space-7) 0; }
 }

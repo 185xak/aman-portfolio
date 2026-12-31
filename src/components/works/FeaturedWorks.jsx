@@ -6,7 +6,7 @@ import FeaturedProjectCard from './FeaturedProjectCard.jsx';
 import { getFeaturedProjects, subscribeProjects } from '../../services/projectService.js';
 import './FeaturedWorks.css';
 
-const PIN_MIN_WIDTH = 901;
+const PIN_MIN_WIDTH = 1024;
 const PIN_MIN_DISTANCE = 4;
 
 export default function FeaturedWorks() {
@@ -145,27 +145,31 @@ export default function FeaturedWorks() {
       <div className="fw-sticky">
         <div className="container">
           <SectionHeading
-          eyebrow="Selected Works"
-          title="A glimpse into what I create"
-          subtitle="A collection of visual identities, graphic design, digital experiences and creative explorations."
+            eyebrow="Selected Works"
+            title="A glimpse into what I create"
+            subtitle="A collection of visual identities, graphic design, digital experiences and creative explorations. Each project is an opportunity to experiment, solve a problem and bring an idea to life."
             action={
               <div className="fw-controls">
-                <button
-                  className="fw-arrow cursor-target"
-                  data-cursor-label="Previous"
-                  aria-label="Scroll previous"
-                  onClick={() => scrollBy(-1)}
-                >
-                  <ChevronLeft size={20} />
-                </button>
-                <button
-                  className="fw-arrow cursor-target"
-                  data-cursor-label="Next"
-                  aria-label="Scroll next"
-                  onClick={() => scrollBy(1)}
-                >
-                  <ChevronRight size={20} />
-                </button>
+                {projects.length > 0 ? (
+                  <>
+                    <button
+                      className="fw-arrow cursor-target"
+                      data-cursor-label="Previous"
+                      aria-label="Scroll previous"
+                      onClick={() => scrollBy(-1)}
+                    >
+                      <ChevronLeft size={20} />
+                    </button>
+                    <button
+                      className="fw-arrow cursor-target"
+                      data-cursor-label="Next"
+                      aria-label="Scroll next"
+                      onClick={() => scrollBy(1)}
+                    >
+                      <ChevronRight size={20} />
+                    </button>
+                  </>
+                ) : null}
                 <Link
                   className="fw-see-all cursor-target"
                   data-cursor-label="All works"
@@ -180,7 +184,7 @@ export default function FeaturedWorks() {
             <p className="fw-empty">Loading featured work…</p>
           ) : projects.length === 0 ? (
             <p className="fw-empty">
-              No featured projects yet. Mark a project as featured in the admin dashboard to show it here.
+              Featured projects are coming soon. Explore the full collection in the gallery.
             </p>
           ) : (
             <div className="fw-track" ref={trackRef}>

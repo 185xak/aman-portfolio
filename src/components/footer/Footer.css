@@ -7,13 +7,19 @@
   overflow: hidden;
 }
 
-/* Full-bleed edge-to-edge on desktop; width stays auto so negative
+/* Full-bleed edge-to-edge on desktop/landscape; width stays auto so negative
    margins expand the box to the full viewport width. */
 @media (min-width: 1024px) {
   .footer {
     margin-left: calc(var(--nav-width) * -1);
     margin-right: calc(var(--nav-width) * -1);
   }
+}
+
+.footer__flame-wrap {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
 }
 
 /* Just the vector. No background — transparent parts show the site
@@ -26,23 +32,57 @@
   user-select: none;
 }
 
-/* Text row sits directly on top of the SVG's yellow bottom area.
-   No background here — the vector's yellow shows through. */
+/* Text row sits centered vertically inside the SVG's plain yellow bottom area. */
 .footer__content {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: 14%;
   z-index: 1;
+  background: transparent;
   color: #140D04;
   line-height: 1.4;
-  padding: clamp(14px, 2.6vw, 44px) 0;
+  padding: 0 24px;
 }
 
 @media (min-width: 1024px) {
   .footer__content {
     padding-left: var(--nav-width);
     padding-right: var(--nav-width);
+  }
+}
+
+/* Landscape Tablet & Small Laptop (1024px–1280px): keep all items on 1 row
+   centered inside the plain yellow band */
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .footer__content {
+    bottom: 12%;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .footer__inner {
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .footer__brand {
+    font-size: 0.96rem;
+  }
+
+  .footer__copy {
+    font-size: 0.76rem;
+  }
+
+  .footer__links {
+    gap: 14px;
+    font-size: 0.82rem;
+  }
+
+  .footer__top {
+    padding: 6px 11px;
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 }
 
@@ -60,7 +100,6 @@
   gap: 2px;
 }
 
-/* Simple, unstretched name */
 .footer__brand {
   font-family: var(--font-body);
   font-weight: 700;
@@ -120,27 +159,16 @@
   background: rgba(212, 25, 18, 0.06);
 }
 
-@media (max-width: 767px) {
-  .footer {
-    overflow: hidden;
-  }
-
-  /* Magnify flames so they are tall & prominent on phone screens */
-  .footer__flame-wrap {
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-  }
-
+/* Portrait Tablet & Mobile (up to 1023px): clean centered stacked layout */
+@media (max-width: 1023px) {
   .footer__flames {
-    width: 168%;
+    width: 136%;
     max-width: none;
-    margin-left: -34%;
+    margin-left: -18%;
     display: block;
     height: auto;
   }
 
-  /* Content sits cleanly inside solid yellow zone below flames — no overlap */
   .footer__content {
     position: relative;
     left: auto;
@@ -148,7 +176,7 @@
     bottom: auto;
     z-index: 2;
     margin-top: -2px;
-    padding: 20px 16px 28px;
+    padding: 22px 24px 32px;
     background: #F6B216;
     color: #140D04;
     text-align: center;
@@ -159,19 +187,19 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 18px;
     width: 100%;
   }
 
-  /* 1. Social links row — centered, dark text on bright yellow */
+  /* 1. Social links row */
   .footer__links {
     order: 1;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 12px 18px;
-    font-size: 0.94rem;
+    gap: 14px 24px;
+    font-size: 0.98rem;
     width: 100%;
   }
 
@@ -181,11 +209,11 @@
   }
 
   .footer__social svg {
-    width: 17px;
-    height: 17px;
+    width: 18px;
+    height: 18px;
   }
 
-  /* 2. Brand + copyright — neatly stacked below links */
+  /* 2. Brand + copyright */
   .footer__brand-block {
     order: 2;
     align-items: center;
@@ -195,23 +223,62 @@
   }
 
   .footer__brand {
-    font-size: 1.18rem;
+    font-size: 1.24rem;
     line-height: 1.2;
   }
 
   .footer__copy {
-    font-size: 0.84rem;
+    font-size: 0.88rem;
     color: rgba(20, 13, 4, 0.82);
   }
 
-  /* 3. Back to Top pill centered at bottom */
+  /* 3. Back to Top pill */
   .footer__top {
     order: 3;
     margin-top: 2px;
-    padding: 10px 20px;
-    font-size: 0.86rem;
+    padding: 10px 22px;
+    font-size: 0.88rem;
     border-width: 1.5px;
     border-color: rgba(20, 13, 4, 0.45);
     color: #140D04;
+  }
+}
+
+/* Phones (up to 767px): slightly taller flame magnification for narrow widths */
+@media (max-width: 767px) {
+  .footer__flames {
+    width: 168%;
+    margin-left: -34%;
+  }
+
+  .footer__content {
+    padding: 20px 16px 28px;
+  }
+
+  .footer__inner {
+    gap: 16px;
+  }
+
+  .footer__links {
+    gap: 12px 18px;
+    font-size: 0.94rem;
+  }
+
+  .footer__social svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .footer__brand {
+    font-size: 1.18rem;
+  }
+
+  .footer__copy {
+    font-size: 0.84rem;
+  }
+
+  .footer__top {
+    padding: 10px 20px;
+    font-size: 0.86rem;
   }
 }

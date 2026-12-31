@@ -219,3 +219,12 @@
     font-size: 0.72rem;
   }
 }
+
+@media (max-width: 1023px) {
+  .about-top-section.section { padding-bottom: var(--space-6); }
+  .about-skills-section { padding: 0 0 var(--space-6); }
+}
+@media (max-width: 767px) {
+  .about-top-section.section { padding-top: var(--space-7); }
+  .about-lead { font-size: 1.05rem; }
+}
