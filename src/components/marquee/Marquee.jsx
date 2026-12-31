@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import TextLoop from '../reactbits/TextLoop.jsx';
 import { theme } from '../../data/theme.js';
 import './Marquee.css';
@@ -5,22 +6,20 @@ import './Marquee.css';
 const VIEW_W = 1200;
 const VIEW_CY = 260;
 const EXTEND = 320;
-const RIPPLES = 4;          // 4 full waves across the visible 1200-unit width
-const RIPPLE_HEIGHT = 34;   // peak deviation from centreline, viewBox units
 
 const DISCIPLINES =
   'Graphic Design ✦ Visual Art ✦ UI/UX ✦ Branding ✦ Illustration ✦ Creative Development ✦ Motion';
 
-function buildWavePath() {
-  const period = VIEW_W / RIPPLES;
+function buildWavePath(ripples, height) {
+  const period = VIEW_W / ripples;
   const half = period / 2;
-  const ctrl = RIPPLE_HEIGHT * 2; // Q control offset → actual peak = ctrl/2
+  const ctrl = height * 2;
   const start = -Math.ceil(EXTEND / half) * half;
   const end = VIEW_W + EXTEND;
 
   let d = `M ${start} ${VIEW_CY}`;
   let x = start;
-  let sign = -1; // start with an upward crest
+  let sign = -1;
   while (x < end) {
     const nx = x + half;
     const cx = (x + nx) / 2;
@@ -31,28 +30,41 @@ function buildWavePath() {
   return d;
 }
 
-const WAVE_PATH = buildWavePath();
+// Desktop/tablet: exact previous wave (4 ripples, height 34) — unchanged
+const WAVE_PATH = buildWavePath(4, 34);
+// Mobile: 3 wider ripples with taller amplitude so ribbon + big text fit cleanly
+const WAVE_PATH_MOBILE = buildWavePath(3, 68);
 
 export default function Marquee() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   return (
     <section className="marquee" aria-label="Creative disciplines">
       <div className="marquee__bleed">
         <div className="marquee__loop">
           <TextLoop
             text={DISCIPLINES}
-            path={WAVE_PATH}
+            path={isMobile ? WAVE_PATH_MOBILE : WAVE_PATH}
             shape="wave"
             speed={58}
             direction="forward"
             separator="✦"
-            fontSize={14}
+            fontSize={isMobile ? 46 : 14}
             fontWeight={800}
-            letterSpacing={1.2}
+            letterSpacing={isMobile ? 2 : 1.2}
             uppercase={true}
             color={theme.bgPrimary}
             ribbon={true}
             ribbonColor={theme.accent}
-            ribbonWidth={32}
+            ribbonWidth={isMobile ? 72 : 32}
             edgeFade={0.12}
             pauseOnHover={true}
             cross={false}

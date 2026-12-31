@@ -84,3 +84,54 @@
   height: auto;
   display: block;
 }
+
+@media (max-width: 767px) {
+  .marquee {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .marquee__bleed {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .marquee__loop {
+    width: 100%;
+    height: clamp(120px, 34vw, 190px);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Mobile: no OptionWheel gutter, just clean edge fade */
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0px,
+      #000 14px,
+      #000 calc(100% - 14px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0px,
+      #000 14px,
+      #000 calc(100% - 14px),
+      transparent 100%
+    );
+  }
+
+  /* Magnify SVG horizontally so font & ribbon scale up strongly on phone */
+  .marquee__loop .text-loop {
+    width: 132%;
+    min-width: 132%;
+    flex: 0 0 132%;
+  }
+
+  .marquee__loop .text-loop-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
