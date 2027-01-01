@@ -12,9 +12,9 @@
   height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   overflow: hidden;
-  padding: 24px 0;
+  padding: clamp(36px, 5.5vh, 64px) 0 28px;
   box-sizing: border-box;
 }
 
@@ -45,7 +45,7 @@
   align-items: stretch;
   gap: var(--space-5);
   overflow-x: auto;
-  padding: 4px 4px var(--space-4);
+  padding: 8px 4px 40px;   /* 8px top headroom for hover-lift; 40px bottom breathing room */
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
@@ -78,19 +78,19 @@
 /* Uniform media box — every card has the same media height */
 .fw-card__media {
   background: var(--bg-secondary);
-  padding: 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  width: 100%;
   height: clamp(200px, 36vh, 340px);
   flex-shrink: 0;
   overflow: hidden;
+  /* No padding — image fills the media box edge-to-edge.
+     Card's overflow:hidden + border-radius clips the corners,
+     so no explicit border-radius needed on the image. */
 }
 .fw-card__media img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  border-radius: var(--radius-md);
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -104,3 +104,20 @@
 .fw-card__cat { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .fw-card__title { font-size: 1.35rem; }
 .fw-empty { color: var(--text-secondary); padding: var(--space-5); border: 1px dashed var(--border-strong); border-radius: var(--radius-md); }
+/* Pinned mode: compact spacing so heading + cards always fit inside 100vh */
+
+.featured-works--pinned .section-heading {
+  margin-bottom: 16px;
+}
+.featured-works--pinned .section-heading__sub {
+  display: none;
+}
+.featured-works--pinned .section-heading__title {
+  margin-top: 4px;
+}
+.featured-works--pinned .fw-card__media {
+  height: clamp(230px, 26vh, 300px);
+}
+.featured-works--pinned .fw-track {
+  padding: 6px 4px 24px;
+}
