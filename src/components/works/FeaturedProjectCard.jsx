@@ -20,7 +20,6 @@ export default function FeaturedProjectCard({ project }) {
       <div className="fw-card__body">
         <span className="fw-card__cat">{category?.name || project.category_id}</span>
         <h3 className="fw-card__title">{project.title}</h3>
-        <p className="fw-card__desc">{project.description}</p>
       </div>
     </Link>
   );
