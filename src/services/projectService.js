@@ -31,6 +31,14 @@ const mapRow = row => {
   };
 };
 
+const sameImageList = (a, b) => {
+  const au = (a || []).map(i => i.image_url).filter(Boolean);
+  const bu = (b || []).map(i => i.image_url).filter(Boolean);
+  if (au.length !== bu.length) return false;
+  for (let i = 0; i < au.length; i++) if (au[i] !== bu[i]) return false;
+  return true;
+};
+
 // ---------- Public read API ----------
 
 export async function getPublishedProjects() {
@@ -131,20 +139,54 @@ export async function updateProject(id, patch) {
     notify();
     return updated;
   }
+
+  const existing = await getProjectById(id);
+  if (!existing) {
+    throw new Error('Project not found, or your admin session expired. Sign out and sign in again.');
+  }
+
   const { images, ...rest } = patch;
   const update = { ...rest };
+
   if (update.is_featured !== undefined) update.is_featured = Boolean(update.is_featured);
   if (update.status !== undefined) update.status = update.status === 'draft' ? 'draft' : 'published';
   Object.keys(update).forEach(k => { if (update[k] === undefined) delete update[k]; });
-  if (images !== undefined && update.cover_image_url === undefined) {
-    update.cover_image_url = images[0]?.image_url || null;
+
+  const imagesChanged = images !== undefined && !sameImageList(images, existing.images);
+
+  let uploaded = null;
+  if (imagesChanged) {
+    const slugForPath = update.slug || existing.slug;
+    uploaded = await uploadProjectImages(images, slugForPath);
+    update.cover_image_url = uploaded[0]?.image_url || null;
+
+    const newUrls = new Set(uploaded.map(i => i.image_url));
+    const removed = (existing.images || []).filter(
+      img => img.image_url && !newUrls.has(img.image_url)
+    );
+    if (removed.length) await deleteProjectImages(removed);
   }
-  const { error } = await supabase.from('projects').update(update).eq('id', id);
+
+  // Detect silent RLS no-op (expired session) by returning the updated row id
+  const { data: updatedRows, error } = await supabase
+    .from('projects')
+    .update(update)
+    .eq('id', id)
+    .select('id');
   if (error) throw error;
-  if (images !== undefined) {
-    await supabase.from('project_images').delete().eq('project_id', id);
-    if (images.length) {
-      const rows = images.map((img, i) => ({
+  if (!updatedRows || updatedRows.length === 0) {
+    throw new Error('Update was blocked — your admin session may have expired. Sign out and sign in again.');
+  }
+
+  if (imagesChanged) {
+    const { error: delErr } = await supabase
+      .from('project_images')
+      .delete()
+      .eq('project_id', id);
+    if (delErr) throw delErr;
+
+    if (uploaded && uploaded.length) {
+      const rows = uploaded.map((img, i) => ({
         project_id: id,
         image_url: img.image_url,
         display_order: img.display_order ?? i
@@ -153,19 +195,9 @@ export async function updateProject(id, patch) {
       if (imgErr) throw imgErr;
     }
   }
+
   notify();
   return getProjectById(id);
-}
-
-export async function deleteProject(id) {
-  if (!isSupabaseConfigured) {
-    localStore.remove(id);
-    notify();
-    return;
-  }
-  const { error } = await supabase.from('projects').delete().eq('id', id);
-  if (error) throw error;
-  notify();
 }
 
 // ---------- Demo helpers ----------

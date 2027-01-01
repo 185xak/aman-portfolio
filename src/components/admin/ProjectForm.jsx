@@ -84,7 +84,15 @@ export default function ProjectForm({ project, onSave, onCancel }) {
     };
 
     try {
-      await onSave(payload);
+      await Promise.race([
+        onSave(payload),
+        new Promise((_, reject) =>
+          setTimeout(
+            () => reject(new Error('Save timed out after 45s. Check your connection, or sign out and sign in again.')),
+            45000
+          )
+        )
+      ]);
     } catch (err) {
       console.error(err);
       setSaveError(err.message || 'Could not save the project.');

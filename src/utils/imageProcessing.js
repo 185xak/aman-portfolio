@@ -1,8 +1,9 @@
 const DEFAULTS = {
-  maxWidth: 1400,
-  maxHeight: 1400,
-  quality: 0.82,
-  mimeType: 'image/jpeg'
+  maxWidth: 2000,
+  maxHeight: 2000,
+  quality: 0.9,
+  mimeType: 'image/jpeg',
+  skipUnderBytes: 1.5 * 1024 * 1024
 };
 
 export const processImageFile = (file, options = {}) => {
@@ -23,35 +24,52 @@ export const processImageFile = (file, options = {}) => {
       img.onload = () => {
         try {
           const { width, height } = img;
-          let newW = width, newH = height;
-          if (width > opts.maxWidth) {
-            newW = opts.maxWidth;
-            newH = Math.round((height / width) * opts.maxWidth);
+          const withinLimits = width <= opts.maxWidth && height <= opts.maxHeight;
+
+          // Already small enough → keep original bytes (best quality, no re-encode)
+          if (withinLimits && file.size <= opts.skipUnderBytes) {
+            resolve({
+              dataUrl: reader.result,
+              width,
+              height,
+              sizeBytes: file.size,
+              originalSizeBytes: file.size,
+              originalName: file.name || 'image',
+              passthrough: true
+            });
+            return;
           }
-          if (newH > opts.maxHeight) {
-            newH = opts.maxHeight;
-            newW = Math.round((newW / newH) * opts.maxHeight);
-          }
+
+          // Correct proportional scaling (never changes aspect ratio)
+          const scale = Math.min(1, opts.maxWidth / width, opts.maxHeight / height);
+          const newW = Math.max(1, Math.round(width * scale));
+          const newH = Math.max(1, Math.round(height * scale));
+
           const canvas = document.createElement('canvas');
           canvas.width = newW;
           canvas.height = newH;
           const ctx = canvas.getContext('2d');
           if (!ctx) throw new Error('Canvas not supported.');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, newW, newH);
           ctx.drawImage(img, 0, 0, newW, newH);
+
           const dataUrl = canvas.toDataURL(opts.mimeType, opts.quality);
           const base64Part = dataUrl.split(',')[1] || '';
           const approxBytes = Math.round((base64Part.length * 3) / 4);
+
           resolve({
             dataUrl,
             width: newW,
             height: newH,
             sizeBytes: approxBytes,
             originalSizeBytes: file.size,
-            originalName: file.name || 'image'
+            originalName: file.name || 'image',
+            passthrough: false
           });
-        } catch (err) {
+        } catch {
           reject(new Error(`Could not process "${file.name}".`));
         }
       };
