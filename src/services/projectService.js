@@ -1,5 +1,6 @@
 import { isSupabaseConfigured, supabase } from './supabase.js';
 import * as localStore from './localProjectStore.js';
+import { uploadProjectImages, deleteProjectImages } from './supabaseStorage.js';
 
 const subscribers = new Set();
 
@@ -105,23 +106,34 @@ export async function createProject(payload) {
     notify();
     return created;
   }
+
   const { images = [], ...rest } = payload;
+  const slug = rest.slug || `project-${Date.now()}`;
+
+  const uploaded = await uploadProjectImages(images, slug);
+
   const insert = {
     title: rest.title,
-    slug: rest.slug,
+    slug,
     description: rest.description || '',
     category_id: rest.category_id || null,
-    cover_image_url: rest.cover_image_url || images[0]?.image_url || null,
+    cover_image_url: uploaded[0]?.image_url || rest.cover_image_url || null,
     year: rest.year || null,
     tools: rest.tools || null,
     project_url: rest.project_url || null,
     is_featured: Boolean(rest.is_featured),
     status: rest.status === 'draft' ? 'draft' : 'published'
   };
-  const { data: created, error } = await supabase.from('projects').insert(insert).select('*').single();
+
+  const { data: created, error } = await supabase
+    .from('projects')
+    .insert(insert)
+    .select('*')
+    .single();
   if (error) throw error;
-  if (images.length) {
-    const rows = images.map((img, i) => ({
+
+  if (uploaded.length) {
+    const rows = uploaded.map((img, i) => ({
       project_id: created.id,
       image_url: img.image_url,
       display_order: img.display_order ?? i
@@ -129,6 +141,7 @@ export async function createProject(payload) {
     const { error: imgErr } = await supabase.from('project_images').insert(rows);
     if (imgErr) throw imgErr;
   }
+
   notify();
   return getProjectById(created.id);
 }
@@ -167,7 +180,6 @@ export async function updateProject(id, patch) {
     if (removed.length) await deleteProjectImages(removed);
   }
 
-  // Detect silent RLS no-op (expired session) by returning the updated row id
   const { data: updatedRows, error } = await supabase
     .from('projects')
     .update(update)
@@ -198,6 +210,24 @@ export async function updateProject(id, patch) {
 
   notify();
   return getProjectById(id);
+}
+
+export async function deleteProject(id) {
+  if (!isSupabaseConfigured) {
+    localStore.remove(id);
+    notify();
+    return;
+  }
+
+  const existing = await getProjectById(id);
+  const { error } = await supabase.from('projects').delete().eq('id', id);
+  if (error) throw error;
+
+  if (existing?.images?.length) {
+    await deleteProjectImages(existing.images);
+  }
+
+  notify();
 }
 
 // ---------- Demo helpers ----------
