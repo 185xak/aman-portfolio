@@ -3,7 +3,8 @@ const DEFAULTS = {
   maxHeight: 2000,
   quality: 0.9,
   mimeType: 'image/jpeg',
-  skipUnderBytes: 1.5 * 1024 * 1024
+  // Files at or below this size are stored exactly as uploaded — no re-encode, no resize.
+  skipUnderBytes: 4 * 1024 * 1024
 };
 
 export const processImageFile = (file, options = {}) => {
@@ -23,11 +24,15 @@ export const processImageFile = (file, options = {}) => {
       img.onerror = () => reject(new Error(`Could not decode "${file.name}".`));
       img.onload = () => {
         try {
-          const { width, height } = img;
-          const withinLimits = width <= opts.maxWidth && height <= opts.maxHeight;
+          const width = img.naturalWidth || img.width;
+          const height = img.naturalHeight || img.height;
+          if (!width || !height) {
+            reject(new Error(`Could not read dimensions of "${file.name}".`));
+            return;
+          }
 
-          // Already small enough → keep original bytes (best quality, no re-encode)
-          if (withinLimits && file.size <= opts.skipUnderBytes) {
+          // Direct upload: keep original bytes for files under the size threshold
+          if (file.size <= opts.skipUnderBytes) {
             resolve({
               dataUrl: reader.result,
               width,
@@ -40,7 +45,7 @@ export const processImageFile = (file, options = {}) => {
             return;
           }
 
-          // Correct proportional scaling (never changes aspect ratio)
+          // Large file → proportional resize (never changes aspect ratio)
           const scale = Math.min(1, opts.maxWidth / width, opts.maxHeight / height);
           const newW = Math.max(1, Math.round(width * scale));
           const newH = Math.max(1, Math.round(height * scale));
